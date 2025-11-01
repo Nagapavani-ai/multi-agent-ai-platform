@@ -1,0 +1,89 @@
+{
+  "agents": {
+    "health": {
+      "host": "localhost",
+      "port": 5001,
+      "base_url": ""
+    },
+    "education": {
+      "host": "localhost",
+      "port": 5002,
+      "base_url": ""
+    },
+    "finance": {
+      "host": "localhost",
+      "port": 5003,
+      "base_url": ""
+    },
+    "agriculture": {
+      "host": "localhost",
+      "port": 5004,
+      "base_url": ""
+    },
+    "cybersecurity": {
+      "host": "localhost",
+      "port": 5005,
+      "base_url": ""
+    },
+    "ecommerce": {
+      "host": "localhost",
+      "port": 5006,
+      "base_url": ""
+    },
+    "energy": {
+      "host": "localhost",
+      "port": 5007,
+      "base_url": ""
+    },
+    "entertainment": {
+      "host": "localhost",
+      "port": 5008,
+      "base_url": ""
+    },
+    "hospitality": {
+      "host": "localhost",
+      "port": 5009,
+      "base_url": ""
+    },
+    "legal": {
+      "host": "localhost",
+      "port": 5010,
+      "base_url": ""
+    },
+    "manufacturing": {
+      "host": "localhost",
+      "port": 5011,
+      "base_url": ""
+    },
+    "realestate": {
+      "host": "localhost",
+      "port": 5012,
+      "base_url": ""
+    },
+    "research": {
+      "host": "localhost",
+      "port": 5013,
+      "base_url": ""
+    },
+    "retail": {
+      "host": "localhost",
+      "port": 5014,
+      "base_url": ""
+    },
+    "sports": {
+      "host": "localhost",
+      "port": 5015,
+      "base_url": ""
+    },
+    "telecommunications": {
+      "host": "localhost",
+      "port": 5016,
+      "base_url": ""
+    },
+    "transportation": {
+      "host": "localhost",
+      "port": 5017,
+      "base_url": ""
+    }
+  }
+}

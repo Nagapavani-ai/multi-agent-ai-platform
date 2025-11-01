@@ -1,0 +1,6 @@
+-r ../common/base_requirements.txt
+
+# Additional requirements specific to agriculture agent
+scikit-learn==1.0.2
+pandas==1.3.3
+numpy==1.21.2

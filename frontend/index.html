@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent AI Platform</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <style>
+    /* === Landing Visual Layout === */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .brand img {
+      width: 35px;
+      height: 35px;
+      border-radius: 6px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #475569;
+      line-height: 1.5;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .hero-cta button {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .hero-cta button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+    .hero-img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .option-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      object-fit: cover;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 NAVBAR -->
+  <nav id="top-nav" class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Logo">
+        <span>Multi-Agent AI</span>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" id="nav-login">Login</button>
+        <button class="nav-btn" id="nav-register">Register</button>
+        <button class="nav-btn" id="nav-admin">Admin</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 Back Button -->
+  <button id="main-back" class="back back-corner hidden">← Back</button>
+
+  <!-- 🔹 Landing -->
+  <div id="landing-container" class="landing-container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Meet Your Intelligent AI Ecosystem</h1>
+        <p>Access domain-specific AI agents across Health, Finance, Education, and more — all in one powerful platform. Your smart assistant for every field.</p>
+        <div class="hero-cta">
+          <button id="hero-get-started">Get Started</button>
+          <button id="hero-view-admin">Admin Portal</button>
+        </div>
+      </div>
+      <div>
+      <img src="https://t3.ftcdn.net/jpg/14/11/35/38/360_F_1411353862_bFpolUOtJ7CZX72IoofjFuH6Hc3DlT0a.jpg" alt="AI Portal Visual">
+      </div>
+    </section>
+
+    <h2 class="main-title">Continue as</h2>
+
+    <div class="options-grid">
+      <div class="option-card" id="login-option">
+        <img src="https://cdn-icons-png.flaticon.com/512/5087/5087579.png" alt="Login">
+        <h2>Login</h2>
+        <p>Already have an account? Sign in here.</p>
+      </div>
+      <div class="option-card" id="register-option">
+        <img src="https://cdn-icons-png.flaticon.com/512/992/992482.png" alt="Register">
+        <h2>Register</h2>
+        <p>New user? Create an account now.</p>
+      </div>
+      <div class="option-card" id="admin-option">
+        <img src="https://cdn-icons-png.flaticon.com/512/3303/3303796.png" alt="Admin">
+        <h2>Admin</h2>
+        <p>Access the admin control panel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Registration -->
+  <div id="registration-container" class="registration-container hidden">
+    <div class="registration-form">
+      <h2>Register to Access Agents</h2>
+      <form id="registration-form" novalidate>
+        <div class="form-group"><input type="text" id="firstName" placeholder="First Name" required></div>
+        <div class="form-group"><input type="text" id="lastName" placeholder="Last Name" required></div>
+        <div class="form-group"><input type="email" id="email" placeholder="Email Address" required></div>
+        <div class="form-group"><input type="tel" id="phone" placeholder="Phone Number" required></div>
+        <div class="form-group"><input type="password" id="password" placeholder="Password" required></div>
+        <div class="form-buttons">
+          <button type="submit" class="register-btn">Register</button>
+          <button type="button" class="skip-btn back-to-options">Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔹 Login -->
+  <div id="login-container" class="registration-container hidden">
+    <div class="registration-form">
+      <h2>Login</h2>
+      <form id="login-form" novalidate>
+        <div class="form-group"><input type="email" id="loginEmail" placeholder="Email Address" required></div>
+        <div class="form-group"><input type="password" id="loginPassword" placeholder="Password" required></div>
+        <div class="form-buttons">
+          <button type="submit" class="register-btn">Login</button>
+          <button type="button" class="skip-btn back-to-options">Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔹 Admin -->
+  <div id="admin-login-container" class="registration-container hidden">
+    <div class="registration-form">
+      <h2>Admin Login</h2>
+      <form id="admin-login-form" novalidate>
+        <div class="form-group"><input type="text" id="adminUsername" placeholder="Admin Username" required></div>
+        <div class="form-group"><input type="password" id="adminPassword" placeholder="Admin Password" required></div>
+        <div class="form-buttons">
+          <button type="submit" class="register-btn">Login</button>
+          <button type="button" class="skip-btn back-to-options">Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔹 Domain / Agent / Chat (Portal) -->
+  <div id="domain-container" class="card-grid hidden"></div>
+  <div id="agent-container" class="card-grid hidden"></div>
+  <div id="chat-container" class="hidden">
+    <button id="back-to-agents" class="back">← Back</button>
+    <h2 id="agent-title"></h2>
+    <p id="agent-desc"></p>
+    <div id="chat-box" class="chat-box"></div>
+    <div class="chat-input">
+      <input type="text" id="chat-input" placeholder="Type your message..." />
+      <button id="send-btn" class="send-btn">Send</button>
+    </div>
+  </div>
+
+  <!-- 🔹 Floating Chatbot Button -->
+  <button id="chatbot-btn" class="chatbot-btn">💬 Chat with AI</button>
+
+  <!-- JS -->
+  <script src="./app/services/agentService.js"></script>
+  <script>
+    // === Keep your existing logic ===
+    const topNav = document.getElementById('top-nav');
+    const landing = document.getElementById("landing-container");
+    const registerPage = document.getElementById("registration-container");
+    const loginPage = document.getElementById("login-container");
+    const adminPage = document.getElementById("admin-login-container");
+    const domainContainer = document.getElementById("domain-container");
+    const agentContainer = document.getElementById("agent-container");
+    const chatContainer = document.getElementById("chat-container");
+    const mainBackBtn = document.getElementById("main-back");
+
+    document.getElementById("nav-login").onclick = () => showSection(loginPage);
+    document.getElementById("nav-register").onclick = () => showSection(registerPage);
+    document.getElementById("nav-admin").onclick = () => showSection(adminPage);
+
+    document.getElementById("hero-get-started").onclick = () => showSection(registerPage);
+    document.getElementById("hero-view-admin").onclick = () => showSection(adminPage);
+
+    document.getElementById("login-option").onclick = () => showSection(loginPage);
+    document.getElementById("register-option").onclick = () => showSection(registerPage);
+    document.getElementById("admin-option").onclick = () => showSection(adminPage);
+    document.querySelectorAll(".back-to-options").forEach(btn => btn.onclick = showLanding);
+
+    function showSection(section) {
+      [landing, registerPage, loginPage, adminPage, domainContainer, agentContainer, chatContainer].forEach(s => s.classList.add("hidden"));
+      section.classList.remove("hidden");
+      mainBackBtn.classList.add("hidden");
+      topNav.classList.remove('hidden');
+    }
+    function showLanding() { showSection(landing); }
+
+    // === Registration/Login/Admin same as before ===
+    document.getElementById("registration-form").addEventListener("submit", e => {
+      e.preventDefault(); alert("Registration successful!"); showDomains();
+    });
+    document.getElementById("login-form").addEventListener("submit", e => {
+      e.preventDefault(); alert("Login successful!"); showDomains();
+    });
+    document.getElementById("admin-login-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const user = adminUsername.value.trim(), pass = adminPassword.value.trim();
+      if (user === "admin" && pass === "admin123") { alert("Admin login successful!"); showDomains(); }
+      else alert("Invalid admin credentials!");
+    });
+
+    function enterPortalView() { topNav.classList.add('hidden'); mainBackBtn.classList.remove("hidden"); }
+
+    function showDomains() {
+      enterPortalView();
+      [landing, registerPage, loginPage, adminPage, agentContainer, chatContainer].forEach(s => s.classList.add("hidden"));
+      domainContainer.classList.remove("hidden");
+      mainBackBtn.onclick = () => { mainBackBtn.classList.add("hidden"); showLanding(); topNav.classList.remove('hidden'); };
+      domainContainer.innerHTML = "";
+      const domains = AgentService.getDomains();
+      domains.forEach(domain => {
+        const div = document.createElement("div");
+        div.className = "card domain-card";
+        div.innerHTML = `<h3>${domain.name}</h3>`;
+        div.onclick = () => showAgents(domain.name);
+        domainContainer.appendChild(div);
+      });
+    }
+
+    function showAgents(domainName) {
+      enterPortalView();
+      [landing, registerPage, loginPage, adminPage, domainContainer, chatContainer].forEach(s => s.classList.add("hidden"));
+      agentContainer.classList.remove("hidden");
+      mainBackBtn.onclick = showDomains;
+      agentContainer.innerHTML = "";
+      AgentService.getAgents(domainName).forEach(agent => {
+        const div = document.createElement("div");
+        div.className = "card agent-card";
+        div.innerHTML = `<h3>${agent.name}</h3><p>${agent.desc}</p>`;
+        div.onclick = () => openChat(agent);
+        agentContainer.appendChild(div);
+      });
+    }
+
+    function openChat(agent) {
+      enterPortalView();
+      [landing, registerPage, loginPage, adminPage, agentContainer, domainContainer].forEach(s => s.classList.add("hidden"));
+      chatContainer.classList.remove("hidden");
+      mainBackBtn.onclick = () => showAgents("Previous");
+      document.getElementById("agent-title").textContent = agent.name;
+      document.getElementById("agent-desc").textContent = agent.desc;
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML = `<div class="msg agent">👋 Hello! I’m ${agent.name}. ${agent.desc}</div>`;
+    }
+
+    const chatInput = document.getElementById("chat-input"), sendBtn = document.getElementById("send-btn"), chatBox = document.getElementById("chat-box");
+    sendBtn.onclick = sendMessage;
+    chatInput.addEventListener("keypress", e => { if (e.key === "Enter") sendMessage(); });
+    function sendMessage() {
+      const text = chatInput.value.trim(); if (!text) return;
+      const userMsg = document.createElement("div"); userMsg.className = "msg user"; userMsg.textContent = text; chatBox.appendChild(userMsg); chatInput.value = "";
+      setTimeout(() => { const reply = document.createElement("div"); reply.className = "msg agent"; reply.textContent = `Processing "${text}" ... ✅`; chatBox.appendChild(reply); chatBox.scrollTop = chatBox.scrollHeight; }, 600);
+    }
+
+    document.getElementById("chatbot-btn").onclick = () => {
+      enterPortalView();
+      [landing, registerPage, loginPage, adminPage, domainContainer, agentContainer].forEach(s => s.classList.add("hidden"));
+      chatContainer.classList.remove("hidden");
+      mainBackBtn.onclick = showDomains;
+      chatBox.innerHTML = `<div class="msg agent">👋 Hello! I'm your AI Assistant. How can I help you today?</div>`;
+      document.getElementById("agent-title").textContent = "AI Assistant";
+      document.getElementById("agent-desc").textContent = "Your personal AI helper";
+    };
+  </script>
+</body>
+</html>
